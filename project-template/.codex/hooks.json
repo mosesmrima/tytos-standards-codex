@@ -1,0 +1,53 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .codex/hooks/check-mock-data.sh",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bash .codex/hooks/check-custom-auth.sh",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bash .codex/hooks/check-custom-components.sh",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bash .codex/hooks/check-seed-in-migration.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Review the work done in this session against Tytos team standards. Check: (1) Did you use Supabase Auth and NOT NextAuth/custom JWT/passport? (2) Did you use HeroUI or shadcn components and NOT build custom Button/Card/Modal/Input/Select/Dialog/Table from scratch? (3) Did you propagate errors properly and NOT return mock/stub/fake data as fallbacks? (4) Did you keep seed data out of migration files? If any violations are found, output {\"decision\": \"block\", \"reason\": \"description of violation\"}. If all standards were followed or no relevant code was written, output {\"decision\": \"approve\"}."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .codex/hooks/block-forbidden-packages.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

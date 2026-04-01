@@ -1,0 +1,5 @@
+# Tytos Standards — Codex project config
+# Copy this to your project's .codex/config.toml
+
+[features]
+codex_hooks = true
